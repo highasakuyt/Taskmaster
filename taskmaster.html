@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASKMASTER</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --l1: #FF2D55;
+    --l1-bg: #fff0f3;
+    --l1-light: #ffe0e8;
+    --l2: #FF9500;
+    --l2-bg: #fff8ee;
+    --l2-light: #ffefd1;
+    --l3: #007AFF;
+    --l3-bg: #f0f6ff;
+    --l3-light: #ddeeff;
+    --l4: #8E8E93;
+    --l4-bg: #f5f5f7;
+    --l4-light: #e8e8ea;
+    --l5: #BF5AF2;
+    --l5-bg: #f8f0ff;
+    --l5-light: #eedcff;
+    --top3: #FFD700;
+    --top3-bg: #fffbe0;
+    --top3-light: #fff3a0;
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  header {
+    background: #1c1c1e;
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .add-btn {
+    background: #FF2D55;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .add-btn:hover { background: #d4203f; transform: scale(1.04); }
+
+  .cal-btn {
+    background: #30d158;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cal-btn:hover { background: #28b84e; }
+
+  .stats-bar {
+    background: #2c2c2e;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 4px;
+  }
+  .stats-bar::-webkit-scrollbar { display: none; }
+
+  .stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .main {
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .list-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 2px solid transparent;
+    transition: background 0.15s;
+  }
+  .list-header:hover { filter: brightness(0.97); }
+
+  .list-header.l1 { background: var(--l1-bg); border-bottom-color: var(--l1); }
+  .list-header.l2 { background: var(--l2-bg); border-bottom-color: var(--l2); }
+  .list-header.l3 { background: var(--l3-bg); border-bottom-color: var(--l3); }
+  .list-header.l4 { background: var(--l4-bg); border-bottom-color: var(--l4); }
+  .list-header.l5 { background: var(--l5-bg); border-bottom-color: var(--l5); }
+
+  .list-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .list-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .l1 .list-badge { color: var(--l1); }
+  .l2 .list-badge { color: var(--l2); }
+  .l3 .list-badge { color: var(--l3); }
+  .l4 .list-badge { color: var(--l4); }
+  .l5 .list-badge { color: var(--l5); }
+
+  .list-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .list-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.06);
+    border-radius: 20px;
+    padding: 2px 10px;
+  }
+  .l1 .list-count { color: var(--l1); background: var(--l1-light); }
+  .l2 .list-count { color: var(--l2); background: var(--l2-light); }
+  .l3 .list-count { color: var(--l3); background: var(--l3-light); }
+  .l4 .list-count { color: var(--l4); background: var(--l4-light); }
+  .l5 .list-count { color: var(--l5); background: var(--l5-light); }
+
+  .chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .collapsed .chevron { transform: rotate(-90deg); }
+
+  .list-body { display: flex; flex-direction: column; }
+  .list-body.hidden { display: none; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.1s;
+    position: relative;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-item:hover { background: rgba(0,0,0,0.02); }
+  .task-item.blocked { opacity: 0.55; }
+  .task-item.blocked .task-text::after {
+    content: ' 🔒';
+    font-size: 11px;
+  }
+
+  .task-tags {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .tag-icon {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .task-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .task-menu-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 8px;
+    line-height: 1;
+    transition: background 0.1s, color 0.1s;
+    flex-shrink: 0;
+  }
+  .task-menu-btn:hover { background: rgba(0,0,0,0.07); color: var(--text); }
+
+  /* DROPDOWN */
+  .dropdown-menu {
+    position: fixed;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+    z-index: 200;
+    min-width: 210px;
+    overflow: hidden;
+    animation: dropIn 0.15s ease;
+  }
+  @keyframes dropIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.1s;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .dropdown-item:last-child { border-bottom: none; }
+  .dropdown-item:hover { background: var(--bg); }
+  .dropdown-item.danger { color: #FF2D55; }
+  .dropdown-item.done { color: #30d158; }
+
+  .dropdown-divider {
+    height: 1px;
+    background: rgba(0,0,0,0.08);
+    margin: 2px 0;
+  }
+
+  .move-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    padding: 8px 16px 4px;
+    pointer-events: none;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 500;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 36px;
+    width: 100%;
+    max-width: 680px;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+
+  .modal label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  .modal input, .modal select, .modal textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus {
+    border-color: #007AFF;
+  }
+
+  .modal-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .tag-toggle {
+    padding: 6px 12px;
+    border: 2px solid rgba(0,0,0,0.12);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag-toggle.active { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: #FF2D55;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: #d4203f; }
+
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: #e0e0e5; }
+
+  /* Calendar Events Banner */
+  .cal-banner {
+    background: linear-gradient(135deg, #30d158 0%, #25a244 100%);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    color: #fff;
+    display: none;
+  }
+  .cal-banner.visible { display: block; }
+  .cal-banner h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .cal-event-item {
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cal-event-item:last-child { margin-bottom: 0; }
+  .cal-add-btn {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.1s;
+  }
+  .cal-add-btn:hover { background: rgba(255,255,255,0.5); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1c1c1e;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .empty-state {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .list-header.l1 { background: linear-gradient(135deg, #fff0f3 0%, #ffe0e8 100%); border-bottom-color: var(--l1); }
+  .list-header.top3 {
+    background: linear-gradient(135deg, #fffbe0 0%, #fff0a0 100%);
+    border-bottom-color: #c9a800;
+    border-bottom-width: 3px;
+  }
+  .top3 .list-badge { color: #b8860b; }
+  .top3 .list-count { color: #b8860b; background: var(--top3-light); }
+  .top3-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    min-height: 52px;
+  }
+  .top3-slot:last-child { border-bottom: none; }
+  .top3-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: #c9a800;
+    width: 24px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .top3-slot.filled:hover { background: rgba(0,0,0,0.02); }
+
+  @media (min-width: 500px) {
+    .main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ TASKMASTER</h1>
+  <div class="header-right">
+    <button class="cal-btn" onclick="connectCalendar()">📅 Cal</button>
+    <button class="add-btn" onclick="openAddModal()">＋ Add</button>
+  </div>
+</header>
+
+<div class="stats-bar" id="statsBar"></div>
+
+<div class="main">
+  <div class="cal-banner" id="calBanner">
+    <h3>📅 UPCOMING EVENTS</h3>
+    <div id="calEvents"></div>
+  </div>
+  <div id="listsContainer"></div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <h2 id="modalTitle">ADD TASK</h2>
+    <label>Task</label>
+    <input type="text" id="taskInput" placeholder="What needs doing?" />
+    <label>Priority List</label>
+    <select id="listSelect">
+      <option value="top3">🏆 Big Payoff Top 3</option>
+      <option value="l1">L1 – Important & Urgent</option>
+      <option value="l2">L2 – Important, Not Urgent</option>
+      <option value="l3">L3 – Admin / Reactive</option>
+      <option value="l4">L4 – Backburner</option>
+      <option value="l5">L5 – Work</option>
+    </select>
+    <label>Tags</label>
+    <div class="modal-tags">
+      <button class="tag-toggle" data-tag="fire" onclick="toggleTag(this)">🔥 Hot</button>
+      <button class="tag-toggle" data-tag="zap" onclick="toggleTag(this)">⚡ Quick</button>
+      <button class="tag-toggle" data-tag="brain" onclick="toggleTag(this)">🧠 Think</button>
+      <button class="tag-toggle" data-tag="cal" onclick="toggleTag(this)">📅 Dated</button>
+      <button class="tag-toggle" data-tag="blocked" onclick="toggleTag(this)">🔒 Blocked</button>
+    </div>
+    <div id="dateRow" style="display:none;">
+      <label>Date</label>
+      <input type="date" id="taskDate" />
+    </div>
+    <div id="blockedRow" style="display:none;">
+      <label>Blocked reason / waiting for</label>
+      <input type="text" id="blockedReason" placeholder="e.g. waiting for reply from X" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="saveBtn" onclick="saveTask()">Add Task</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LISTS = {
+  top3: { label: '3 Tasks With Big Payoff!', sub: 'Max 3 — choose wisely', emoji: '🏆' },
+  l1: { label: 'Important & Urgent', sub: 'Do Today', emoji: '🔴' },
+  l2: { label: 'Important, Not Urgent', sub: 'Plan It', emoji: '🟡' },
+  l3: { label: 'Admin / Reactive', sub: 'Handle It', emoji: '🔵' },
+  l4: { label: 'Backburner', sub: 'Later', emoji: '⚪' },
+  l5: { label: 'Work', sub: 'Professional', emoji: '🟣' }
+};
+
+const TAG_MAP = {
+  fire: '🔥', zap: '⚡', brain: '🧠', cal: '📅', blocked: '🔒'
+};
+
+let tasks = [];
+let editingId = null;
+let activeTags = new Set();
+let activeDropdown = null;
+
+// INITIAL DATA
+const initialTasks = [
+  { id: uid(), list: 'l1', text: 'Pay Offord Bowmen and return form', tags: [] },
+  { id: uid(), list: 'l1', text: 'Fix soffit', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'Flea bomb the house', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'Clean oven', tags: [] },
+  { id: uid(), list: 'l1', text: 'Tent ventilation', tags: [] },
+  { id: uid(), list: 'l1', text: 'Install Blink camera via app', tags: [] },
+  { id: uid(), list: 'l1', text: 'Council Tax – call HDC (5 mins)', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'ARC and Sky emails – complaint (20 mins)', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'Email Sarah Conboy (sarah.conboy@huntingdonshire.gov.uk)', tags: ['brain'] },
+  { id: uid(), list: 'l1', text: 'Van to Mo\'s (5 mins)', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'Big Narstie send docs (5 mins)', tags: ['fire'] },
+  { id: uid(), list: 'l1', text: 'Shelving', tags: [] },
+  { id: uid(), list: 'l1', text: 'UC commitments apply 2 jobs', tags: ['zap'] },
+  { id: uid(), list: 'l1', text: 'Speak to Dad re attendance/mtg', tags: [] },
+  { id: uid(), list: 'l1', text: 'SK – Skills & Knowledge Investment', tags: ['brain'] },
+  { id: uid(), list: 'l1', text: 'Practice Trachtenberg (~30 min)', tags: ['brain'] },
+  { id: uid(), list: 'l1', text: 'Place bets (~30 min)', tags: ['brain'] },
+  { id: uid(), list: 'l1', text: 'Practice algebra (phone session)', tags: ['brain'] },
+  { id: uid(), list: 'l1', text: 'Investigate TrueFire bass guitar lessons', tags: [] },
+  { id: uid(), list: 'l2', text: 'Beanburger – MAKE FOR THE CAP (~15 min)', tags: ['fire'] },
+  { id: uid(), list: 'l2', text: 'Fix gas and electric – do in April', tags: [] },
+  { id: uid(), list: 'l2', text: 'Pet insurance', tags: [] },
+  { id: uid(), list: 'l2', text: 'Spray staircase prep (~1 hr)', tags: ['zap'] },
+  { id: uid(), list: 'l2', text: 'Put up pictures and picture hooks', tags: [] },
+  { id: uid(), list: 'l2', text: 'Helen Suddaby – May 13', tags: ['cal'], date: '2026-05-13' },
+  { id: uid(), list: 'l2', text: 'You Fibre renewal – May 5', tags: ['cal'], date: '2026-05-05' },
+  { id: uid(), list: 'l2', text: 'Deadline for Jim – Expressions data request (Apr 20)', tags: ['brain'] },
+  { id: uid(), list: 'l2', text: 'CSCS test (register / prep) (~5–10 min)', tags: [] },
+  { id: uid(), list: 'l2', text: 'Set up Eero', tags: ['zap'] },
+  { id: uid(), list: 'l2', text: 'Telegraph refund £50', tags: [] },
+  { id: uid(), list: 'l2', text: 'Brewers bill £xx', tags: [] },
+  { id: uid(), list: 'l3', text: 'Direct Line (Dinah Pooh – waiting reply since Feb)', tags: ['blocked'], blocked: 'Waiting for reply from Direct Line since Feb' },
+  { id: uid(), list: 'l3', text: 'Nemo pic', tags: [] },
+  { id: uid(), list: 'l3', text: 'Paint red wall', tags: [] },
+  { id: uid(), list: 'l3', text: 'Red wigglers for wormery', tags: [] },
+  { id: uid(), list: 'l3', text: 'Barclays – tax implications', tags: ['brain'] },
+  { id: uid(), list: 'l3', text: 'Cancel Netflix', tags: [] },
+  { id: uid(), list: 'l3', text: 'Contact AWA re tree root', tags: [] },
+  { id: uid(), list: 'l3', text: 'eBay (Zoe: ladder, mint, comfrey, games)', tags: ['brain'] },
+  { id: uid(), list: 'l3', text: 'Paul Manning', tags: ['brain'] },
+  { id: uid(), list: 'l3', text: 'Scamp call for appt 24 June due', tags: [] },
+  { id: uid(), list: 'l3', text: 'Monitor Fletchers email and portal', tags: [] },
+  { id: uid(), list: 'l4', text: 'Bracelet', tags: [] },
+  { id: uid(), list: 'l4', text: 'Ring', tags: [] },
+  { id: uid(), list: 'l4', text: 'Renovate football table', tags: [] },
+  { id: uid(), list: 'l4', text: 'Guitar Fabrik', tags: [] },
+  { id: uid(), list: 'l5', text: 'Percentage off card idea (~10 min)', tags: ['brain'] },
+  { id: uid(), list: 'l5', text: 'Guiseppe Piran', tags: [] },
+  { id: uid(), list: 'l5', text: 'Idea – unique rewards, the cock', tags: ['brain'] },
+];
+
+function uid() {
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function load() {
+  const saved = localStorage.getItem('taskmaster_tasks');
+  if (saved) {
+    try { tasks = JSON.parse(saved); } catch { tasks = [...initialTasks]; }
+  } else {
+    tasks = [...initialTasks];
+  }
+}
+
+function save() {
+  try { localStorage.setItem('taskmaster_tasks', JSON.stringify(tasks)); } catch(e) {}
+}
+
+function render() {
+  const container = document.getElementById('listsContainer');
+  container.innerHTML = '';
+
+  Object.keys(LISTS).forEach(listId => {
+    const listTasks = tasks.filter(t => t.list === listId);
+    const info = LISTS[listId];
+    const isL1 = listId === 'l1';
+    const isTop3 = listId === 'top3';
+
+    const section = document.createElement('div');
+    section.className = 'list-section' + (isL1 ? ' l1-section' : '');
+    section.id = 'section-' + listId;
+
+    const header = document.createElement('div');
+    header.className = 'list-header ' + listId;
+
+    if (isTop3) {
+      header.innerHTML = `
+        <div class="list-title-group">
+          <span class="list-badge" style="font-size:26px">🏆</span>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#b8860b">THE 3 TASKS WITH BIG PAYOFF</div>
+            <div class="list-label" style="color:#c9a800">Choose wisely — max 3</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="list-count">${listTasks.length}/3</span>
+        </div>
+      `;
+      // no toggle for top3
+    } else {
+      header.innerHTML = `
+        <div class="list-title-group">
+          <span class="list-badge">${info.emoji} ${listId.toUpperCase()}</span>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text)">${info.label}</div>
+            <div class="list-label">${info.sub}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="list-count">${listTasks.length}</span>
+          <span class="chevron">▼</span>
+        </div>
+      `;
+      header.onclick = () => toggleSection(listId, header, body);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'list-body';
+    body.id = 'body-' + listId;
+
+    if (isTop3) {
+      // Always show 3 numbered slots
+      for (let i = 0; i < 3; i++) {
+        const slot = document.createElement('div');
+        const task = listTasks[i];
+        if (task) {
+          slot.className = 'top3-slot filled';
+          slot.innerHTML = `
+            <div class="top3-num">${i + 1}</div>
+            <div class="task-text" style="font-weight:600">${task.text}</div>
+            <button class="task-menu-btn" onclick="toggleDropdown(event, '${task.id}')">···</button>
+          `;
+        } else {
+          slot.className = 'top3-slot';
+          slot.innerHTML = `
+            <div class="top3-num" style="opacity:0.25">${i + 1}</div>
+            <div style="color:var(--muted);font-size:13px;font-style:italic">Empty — add a big payoff task</div>
+          `;
+        }
+        body.appendChild(slot);
+      }
+    } else if (listTasks.length === 0) {
+      body.innerHTML = '<div class="empty-state">All clear! ✓</div>';
+    } else {
+      listTasks.forEach(task => {
+        body.appendChild(renderTask(task));
+      });
+    }
+
+    // top3 and L1 always expanded, others collapsed
+    if (!isL1 && !isTop3) {
+      header.classList.add('collapsed');
+      body.classList.add('hidden');
+    }
+
+    section.appendChild(header);
+    section.appendChild(body);
+    container.appendChild(section);
+  });
+
+  updateStats();
+}
+
+function renderTask(task) {
+  const el = document.createElement('div');
+  el.className = 'task-item' + (task.tags && task.tags.includes('blocked') ? ' blocked' : '');
+  el.id = 'task-' + task.id;
+
+  const tags = (task.tags || []).filter(t => t !== 'blocked');
+  const tagHtml = tags.map(t => `<span class="tag-icon">${TAG_MAP[t] || ''}</span>`).join('');
+
+  let dateStr = '';
+  if (task.date) {
+    const d = new Date(task.date);
+    const today = new Date();
+    const diff = Math.ceil((d - today) / 86400000);
+    if (diff <= 3 && diff >= 0) dateStr = ` <span style="color:#FF2D55;font-size:11px;font-weight:700"> ⚠️ ${diff === 0 ? 'TODAY' : diff + 'd'}</span>`;
+    else if (diff < 0) dateStr = ` <span style="color:#FF2D55;font-size:11px;font-weight:700"> OVERDUE</span>`;
+    else dateStr = ` <span style="color:var(--muted);font-size:11px"> ${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`;
+  }
+
+  el.innerHTML = `
+    <div class="task-tags">${tagHtml}</div>
+    <div class="task-text">${task.text}${dateStr}</div>
+    <button class="task-menu-btn" onclick="toggleDropdown(event, '${task.id}')">···</button>
+  `;
+
+  return el;
+}
+
+function toggleDropdown(e, taskId) {
+  e.stopPropagation();
+  if (activeDropdown) {
+    activeDropdown.remove();
+    activeDropdown = null;
+    if (activeDropdown && activeDropdown.dataset.taskId === taskId) return;
+  }
+
+  const task = tasks.find(t => t.id === taskId);
+  if (!task) return;
+
+  const menu = document.createElement('div');
+  menu.className = 'dropdown-menu';
+  menu.dataset.taskId = taskId;
+
+  const moveOptions = Object.keys(LISTS).filter(l => l !== task.list).map(l =>
+    `<div class="dropdown-item" onclick="moveTask('${taskId}','${l}')">
+      ${LISTS[l].emoji} Move to ${l.toUpperCase()} – ${LISTS[l].label.split(',')[0]}
+    </div>`
+  ).join('');
+
+  const blockedLabel = task.tags && task.tags.includes('blocked') ? 'Unblock' : 'Mark Blocked';
+
+  menu.innerHTML = `
+    <div class="dropdown-item done" onclick="completeTask('${taskId}')">✓ Mark Complete</div>
+    <div class="dropdown-item" onclick="editTask('${taskId}')">✏️ Edit</div>
+    <div class="dropdown-item" onclick="toggleBlocked('${taskId}')">${task.tags && task.tags.includes('blocked') ? '🔓' : '🔒'} ${blockedLabel}</div>
+    <div class="dropdown-divider"></div>
+    <div class="move-label">Move to…</div>
+    ${moveOptions}
+    <div class="dropdown-divider"></div>
+    <div class="dropdown-item danger" onclick="deleteTask('${taskId}')">🗑 Delete</div>
+  `;
+
+  const btn = e.currentTarget;
+  const btnRect = btn.getBoundingClientRect();
+  const menuHeight = 320;
+  const spaceBelow = window.innerHeight - btnRect.bottom;
+  const menuWidth = 210;
+  let left = btnRect.right - menuWidth;
+  if (left < 8) left = 8;
+
+  document.body.appendChild(menu);
+
+  if (spaceBelow < menuHeight) {
+    menu.style.bottom = (window.innerHeight - btnRect.top + 4) + 'px';
+    menu.style.top = 'auto';
+  } else {
+    menu.style.top = (btnRect.bottom + 4) + 'px';
+    menu.style.bottom = 'auto';
+  }
+  menu.style.left = left + 'px';
+  activeDropdown = menu;
+
+  setTimeout(() => {
+    document.addEventListener('click', closeDropdown, { once: true });
+  }, 0);
+}
+
+function closeDropdown() {
+  if (activeDropdown) { activeDropdown.remove(); activeDropdown = null; }
+}
+
+function toggleSection(listId, header, body) {
+  header.classList.toggle('collapsed');
+  body.classList.toggle('hidden');
+}
+
+function completeTask(id) {
+  closeDropdown();
+  tasks = tasks.filter(t => t.id !== id);
+  save();
+  render();
+  showToast('✓ Task completed!');
+}
+
+function deleteTask(id) {
+  closeDropdown();
+  if (!confirm('Delete this task?')) return;
+  tasks = tasks.filter(t => t.id !== id);
+  save();
+  render();
+  showToast('🗑 Task deleted');
+}
+
+function moveTask(id, newList) {
+  closeDropdown();
+  const task = tasks.find(t => t.id === id);
+  if (task) { task.list = newList; }
+  save();
+  render();
+  showToast(`Moved to ${newList.toUpperCase()}`);
+  // Expand destination
+  const body = document.getElementById('body-' + newList);
+  const section = document.getElementById('section-' + newList);
+  if (body && body.classList.contains('hidden')) {
+    const header = section.querySelector('.list-header');
+    header.classList.remove('collapsed');
+    body.classList.remove('hidden');
+  }
+}
+
+function toggleBlocked(id) {
+  closeDropdown();
+  const task = tasks.find(t => t.id === id);
+  if (!task) return;
+  if (!task.tags) task.tags = [];
+  if (task.tags.includes('blocked')) {
+    task.tags = task.tags.filter(t => t !== 'blocked');
+    showToast('🔓 Unblocked');
+  } else {
+    task.tags.push('blocked');
+    showToast('🔒 Marked as blocked');
+  }
+  save();
+  render();
+}
+
+function editTask(id) {
+  closeDropdown();
+  const task = tasks.find(t => t.id === id);
+  if (!task) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'EDIT TASK';
+  document.getElementById('saveBtn').textContent = 'Save Changes';
+  document.getElementById('taskInput').value = task.text;
+  document.getElementById('listSelect').value = task.list;
+  document.getElementById('taskDate').value = task.date || '';
+  activeTags = new Set(task.tags || []);
+  document.querySelectorAll('.tag-toggle').forEach(btn => {
+    btn.classList.toggle('active', activeTags.has(btn.dataset.tag));
+  });
+  updateModalRows();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('taskInput').focus();
+}
+
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'ADD TASK';
+  document.getElementById('saveBtn').textContent = 'Add Task';
+  document.getElementById('taskInput').value = '';
+  document.getElementById('listSelect').value = 'l1';
+  document.getElementById('taskDate').value = '';
+  document.getElementById('blockedReason').value = '';
+  activeTags = new Set();
+  document.querySelectorAll('.tag-toggle').forEach(btn => btn.classList.remove('active'));
+  updateModalRows();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('taskInput').focus();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingId = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function toggleTag(btn) {
+  const tag = btn.dataset.tag;
+  if (activeTags.has(tag)) { activeTags.delete(tag); btn.classList.remove('active'); }
+  else { activeTags.add(tag); btn.classList.add('active'); }
+  updateModalRows();
+}
+
+function updateModalRows() {
+  document.getElementById('dateRow').style.display = activeTags.has('cal') ? 'block' : 'none';
+  document.getElementById('blockedRow').style.display = activeTags.has('blocked') ? 'block' : 'none';
+}
+
+function saveTask() {
+  const text = document.getElementById('taskInput').value.trim();
+  if (!text) { document.getElementById('taskInput').focus(); return; }
+  const list = document.getElementById('listSelect').value;
+  if (list === 'top3' && !editingId && tasks.filter(t => t.list === 'top3').length >= 3) {
+    showToast('🏆 Already at 3 — remove one first');
+    return;
+  }
+  const date = document.getElementById('taskDate').value || null;
+  const blocked = document.getElementById('blockedReason').value.trim() || null;
+  const tags = [...activeTags];
+
+  if (editingId) {
+    const task = tasks.find(t => t.id === editingId);
+    if (task) { task.text = text; task.list = list; task.tags = tags; task.date = date; task.blocked = blocked; }
+  } else {
+    tasks.unshift({ id: uid(), list, text, tags, date, blocked });
+  }
+  save();
+  closeModal();
+  render();
+  showToast(editingId ? '✏️ Task updated' : '＋ Task added');
+}
+
+function updateStats() {
+  const bar = document.getElementById('statsBar');
+  const colors = { top3: '#FFD700', l1: '#FF2D55', l2: '#FF9500', l3: '#007AFF', l4: '#8E8E93', l5: '#BF5AF2' };
+  bar.innerHTML = Object.keys(LISTS).map(l => {
+    const count = tasks.filter(t => t.list === l).length;
+    return `<div class="stat-chip">
+      <span class="stat-dot" style="background:${colors[l]}"></span>
+      ${l.toUpperCase()} <strong style="color:#fff">${count}</strong>
+    </div>`;
+  }).join('') + `<div class="stat-chip">
+    <span class="stat-dot" style="background:#30d158"></span>
+    TOTAL <strong style="color:#fff">${tasks.length}</strong>
+  </div>`;
+}
+
+// GOOGLE CALENDAR INTEGRATION
+const GCAL_CLIENT_ID = '774351365444-u07k3b6gd9thlb73ujjglskqtn5uaqp8.apps.googleusercontent.com';
+const GCAL_SCOPE = 'https://www.googleapis.com/auth/calendar.readonly';
+let gapiReady = false;
+let calToken = null;
+
+function connectCalendar() {
+  if (calToken) { fetchCalendarEvents(); return; }
+  showToast('📅 Opening Google sign-in…');
+  loadGoogleAuth();
+}
+
+function loadGoogleAuth() {
+  // Use Google Identity Services (GIS) popup flow
+  if (window.google && window.google.accounts) {
+    startGoogleAuth();
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = 'https://accounts.google.com/gsi/client';
+  script.onload = startGoogleAuth;
+  script.onerror = () => showToast('❌ Could not load Google sign-in');
+  document.head.appendChild(script);
+}
+
+function startGoogleAuth() {
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: GCAL_CLIENT_ID,
+    scope: GCAL_SCOPE,
+    callback: (resp) => {
+      if (resp.error) { showToast('❌ Sign-in failed: ' + resp.error); return; }
+      calToken = resp.access_token;
+      updateCalBtn(true);
+      fetchCalendarEvents();
+    }
+  });
+  client.requestAccessToken();
+}
+
+function updateCalBtn(signedIn) {
+  const btn = document.querySelector('.cal-btn');
+  if (btn) btn.textContent = signedIn ? '📅 Sync' : '📅 Cal';
+}
+
+async function fetchCalendarEvents() {
+  showToast('📅 Fetching events…');
+  const now = new Date();
+  const end = new Date(now);
+  end.setDate(end.getDate() + 14);
+
+  const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?` +
+    `timeMin=${now.toISOString()}&timeMax=${end.toISOString()}` +
+    `&singleEvents=true&orderBy=startTime&maxResults=20`;
+
+  try {
+    const resp = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + calToken }
+    });
+    if (resp.status === 401) {
+      calToken = null;
+      updateCalBtn(false);
+      showToast('📅 Session expired — sign in again');
+      return;
+    }
+    const data = await resp.json();
+    if (!data.items || data.items.length === 0) {
+      showToast('📅 No upcoming events');
+      return;
+    }
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const events = data.items.map(item => {
+      const dateStr = item.start.date || item.start.dateTime.split('T')[0];
+      const d = new Date(dateStr);
+      d.setHours(0,0,0,0);
+      const daysUntil = Math.round((d - today) / 86400000);
+      return { title: item.summary || '(No title)', date: dateStr, daysUntil };
+    }).filter(e => e.daysUntil >= 0);
+    showCalendarEvents(events);
+  } catch(e) {
+    showToast('❌ Calendar fetch failed');
+  }
+}
+
+function showCalendarEvents(events) {
+  const banner = document.getElementById('calBanner');
+  const container = document.getElementById('calEvents');
+  container.innerHTML = events.slice(0, 5).map(ev => {
+    const d = ev.daysUntil === 0 ? 'TODAY' : ev.daysUntil === 1 ? 'Tomorrow' : `in ${ev.daysUntil}d`;
+    return `<div class="cal-event-item">
+      <span><strong>${ev.title}</strong> — ${d}</span>
+      <button class="cal-add-btn" onclick="addCalEventAsTask('${ev.title.replace(/'/g,"\\'")}','${ev.date}')">+ Add Task</button>
+    </div>`;
+  }).join('');
+  banner.classList.add('visible');
+  showToast('📅 Calendar synced!');
+}
+
+function addCalEventAsTask(title, date) {
+  tasks.unshift({ id: uid(), list: 'l2', text: title, tags: ['cal'], date });
+  save();
+  render();
+  showToast('📅 Added to L2');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDropdown(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openAddModal(); }
+});
+
+// Init
+load();
+render();
+</script>
+</body>
+</html>
